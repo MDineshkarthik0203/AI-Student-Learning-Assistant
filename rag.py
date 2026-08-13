@@ -8,7 +8,8 @@ from langchain_community.vectorstores import Chroma
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_community.document_loaders import TextLoader
-os.environ["MISTRALAI_API_KEY"]=os.getenv("MISTRAL_API_KEY")
+if not os.getenv("MISTRAL_API_KEY"):
+    raise ValueError("MISTRAL_API_KEY not found")
 loader = DirectoryLoader(
     "data",
     glob="**/*.txt",
