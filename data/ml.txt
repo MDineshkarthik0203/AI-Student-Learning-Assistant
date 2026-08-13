@@ -1,0 +1,1550 @@
+Machine Learning is a subset of Artificial Intelligence.
+
+Supervised learning uses labeled data.
+
+Unsupervised learning uses unlabeled data.
+
+Linear Regression is used for predicting continuous numerical values.
+
+Logistic Regression is commonly used for classification.
+
+KNN classifies data based on nearby examples.
+
+Decision Trees make decisions using a tree-like structure.
+
+Random Forest combines multiple decision trees.
+
+Overfitting occurs when a model performs very well on training data but poorly on unseen data.
+
+Underfitting occurs when a model is too simple to learn the underlying pattern.
+MACHINE LEARNING + DEEP LEARNING COMPLETE NOTES
+===============================================
+
+Purpose:
+This file is a complete revision guide for Machine Learning (ML) and Deep Learning (DL), including the concepts, workflow, important algorithms, preprocessing, evaluation, tuning, neural networks, CNN, RNN, LSTM, GRU, NLP basics, and Transformers.
+
+--------------------------------------------------
+1. WHAT IS MACHINE LEARNING?
+--------------------------------------------------
+
+Machine Learning is a branch of Artificial Intelligence where computers learn patterns from data and use those patterns to make predictions or decisions.
+
+Traditional programming:
+Input + Rules -> Output
+
+Machine Learning:
+Input + Output examples -> Model learns Rules
+
+Main types:
+1. Supervised Learning
+2. Unsupervised Learning
+3. Semi-Supervised Learning
+4. Reinforcement Learning
+
+--------------------------------------------------
+2. SUPERVISED LEARNING
+--------------------------------------------------
+
+In supervised learning, the training data contains input features (X) and target/output labels (y).
+
+Two major problems:
+
+A. Regression
+Used when the target is continuous/numerical.
+
+Examples:
+- House price prediction
+- Salary prediction
+- Temperature prediction
+
+Algorithms:
+- Linear Regression
+- Polynomial Regression
+- Ridge Regression
+- Lasso Regression
+- Elastic Net
+- Decision Tree Regressor
+- Random Forest Regressor
+- Gradient Boosting
+- XGBoost
+- Support Vector Regression
+
+B. Classification
+Used when the target represents classes.
+
+Examples:
+- Spam / Not Spam
+- Disease / No Disease
+- Fraud / Not Fraud
+- Customer Churn
+
+Algorithms:
+- Logistic Regression
+- KNN
+- Naive Bayes
+- Decision Tree
+- Random Forest
+- SVM
+- Gradient Boosting
+- XGBoost
+
+--------------------------------------------------
+3. UNSUPERVISED LEARNING
+--------------------------------------------------
+
+There is no target label. The model finds hidden patterns in data.
+
+Important algorithms:
+
+1. K-Means Clustering
+2. Hierarchical Clustering
+3. DBSCAN
+4. PCA
+5. Gaussian Mixture Models
+
+Applications:
+- Customer segmentation
+- Grouping similar documents
+- Anomaly detection
+- Dimensionality reduction
+
+--------------------------------------------------
+4. REINFORCEMENT LEARNING
+--------------------------------------------------
+
+An agent interacts with an environment.
+
+Important terms:
+- Agent
+- Environment
+- State
+- Action
+- Reward
+- Policy
+
+The goal is to learn a policy that maximizes total reward.
+
+Examples:
+- Game playing
+- Robotics
+- Recommendation systems
+- Autonomous systems
+
+--------------------------------------------------
+5. COMPLETE MACHINE LEARNING WORKFLOW
+--------------------------------------------------
+
+Step 1: Collect data
+Step 2: Understand the data
+Step 3: Clean the data
+Step 4: Handle missing values
+Step 5: Handle duplicate values
+Step 6: Detect outliers
+Step 7: Perform Exploratory Data Analysis (EDA)
+Step 8: Encode categorical variables
+Step 9: Scale numerical features when required
+Step 10: Feature engineering
+Step 11: Split data into train/test sets
+Step 12: Choose a model
+Step 13: Train the model
+Step 14: Evaluate the model
+Step 15: Tune hyperparameters
+Step 16: Cross-validation
+Step 17: Select the best model
+Step 18: Save the model
+Step 19: Deploy the model
+Step 20: Monitor the model
+
+--------------------------------------------------
+6. PYTHON LIBRARIES
+--------------------------------------------------
+
+NumPy:
+Used for numerical computation and arrays.
+
+Pandas:
+Used for data manipulation and analysis.
+
+Matplotlib:
+Used for visualization.
+
+Seaborn:
+Used for statistical visualization.
+
+Scikit-learn:
+Used for preprocessing, ML algorithms, evaluation and tuning.
+
+TensorFlow / Keras:
+Used for deep learning.
+
+PyTorch:
+Another major deep learning framework.
+
+NLTK / spaCy:
+Used for NLP preprocessing.
+
+Hugging Face Transformers:
+Used for pretrained Transformer models.
+
+--------------------------------------------------
+7. DATA PREPROCESSING
+--------------------------------------------------
+
+Missing values:
+
+Numerical:
+- Mean
+- Median
+- Interpolation
+
+Categorical:
+- Mode
+- Separate category
+
+Encoding:
+
+Label Encoding:
+Converts categories into integer labels.
+
+One-Hot Encoding:
+Creates separate binary columns for categories.
+
+Ordinal Encoding:
+Used when categories have an order.
+
+Example:
+Low -> 0
+Medium -> 1
+High -> 2
+
+--------------------------------------------------
+8. FEATURE SCALING
+--------------------------------------------------
+
+Standardization:
+
+x_scaled = (x - mean) / standard_deviation
+
+Commonly used with:
+- Logistic Regression
+- KNN
+- SVM
+- Neural Networks
+- PCA
+
+Min-Max Scaling:
+
+x_scaled = (x - min) / (max - min)
+
+Usually converts values to the range 0 to 1.
+
+Tree-based algorithms generally do not require feature scaling.
+
+--------------------------------------------------
+9. TRAIN TEST SPLIT
+--------------------------------------------------
+
+Training data:
+Used to learn model parameters.
+
+Validation data:
+Used to compare/tune models.
+
+Testing data:
+Used for final evaluation.
+
+Typical split:
+80% training
+20% testing
+
+For larger projects:
+70% train
+15% validation
+15% test
+
+Important:
+Do not train the model using test data.
+
+--------------------------------------------------
+10. LINEAR REGRESSION
+--------------------------------------------------
+
+Used for predicting continuous values.
+
+Equation:
+
+y = b0 + b1*x1 + b2*x2 + ... + bn*xn
+
+The model tries to minimize error between actual and predicted values.
+
+Loss commonly used:
+Mean Squared Error (MSE)
+
+--------------------------------------------------
+11. LOGISTIC REGRESSION
+--------------------------------------------------
+
+Used mainly for binary classification.
+
+It uses the sigmoid function:
+
+sigmoid(z) = 1 / (1 + e^(-z))
+
+Output is between 0 and 1.
+
+Example:
+0.85 -> likely class 1
+0.20 -> likely class 0
+
+--------------------------------------------------
+12. KNN
+--------------------------------------------------
+
+K-Nearest Neighbors predicts a sample based on nearby training samples.
+
+Steps:
+1. Select K
+2. Calculate distance
+3. Find K nearest points
+4. Majority vote for classification
+5. Average for regression
+
+Scaling is important for KNN.
+
+--------------------------------------------------
+13. NAIVE BAYES
+--------------------------------------------------
+
+Based on Bayes theorem.
+
+P(A|B) = P(B|A)P(A) / P(B)
+
+Commonly used for:
+- Text classification
+- Spam detection
+- Sentiment analysis
+
+Variants:
+- Gaussian Naive Bayes
+- Multinomial Naive Bayes
+- Bernoulli Naive Bayes
+
+--------------------------------------------------
+14. DECISION TREE
+--------------------------------------------------
+
+A decision tree makes decisions using conditions.
+
+Important concepts:
+- Root node
+- Internal node
+- Branch
+- Leaf node
+- Gini impurity
+- Entropy
+- Information gain
+
+Advantages:
+- Easy to understand
+- Handles numerical and categorical data
+- No mandatory feature scaling
+
+Disadvantage:
+Can overfit easily.
+
+--------------------------------------------------
+15. RANDOM FOREST
+--------------------------------------------------
+
+Random Forest combines many decision trees.
+
+It uses:
+- Bootstrap samples
+- Random feature selection
+- Multiple trees
+
+Classification:
+Majority voting
+
+Regression:
+Average prediction
+
+It usually performs better than one decision tree.
+
+--------------------------------------------------
+16. SVM
+--------------------------------------------------
+
+Support Vector Machine finds a decision boundary that maximizes the margin between classes.
+
+Important terms:
+- Hyperplane
+- Margin
+- Support vectors
+- Kernel
+
+Common kernels:
+- Linear
+- Polynomial
+- RBF
+
+Feature scaling is important for SVM.
+
+--------------------------------------------------
+17. BOOSTING
+--------------------------------------------------
+
+Boosting builds models sequentially.
+
+Each new model focuses more on previous errors.
+
+Important algorithms:
+- AdaBoost
+- Gradient Boosting
+- XGBoost
+- LightGBM
+- CatBoost
+
+XGBoost is widely used in tabular ML competitions and industry.
+
+--------------------------------------------------
+18. MODEL EVALUATION
+--------------------------------------------------
+
+Classification metrics:
+
+Accuracy:
+Correct predictions / Total predictions
+
+Precision:
+TP / (TP + FP)
+
+Recall:
+TP / (TP + FN)
+
+F1 Score:
+2 * Precision * Recall / (Precision + Recall)
+
+Confusion Matrix:
+- True Positive
+- True Negative
+- False Positive
+- False Negative
+
+ROC-AUC:
+Measures classification performance across thresholds.
+
+Use F1/Recall when class imbalance makes accuracy misleading.
+
+Regression metrics:
+
+MAE:
+Mean Absolute Error
+
+MSE:
+Mean Squared Error
+
+RMSE:
+Square root of MSE
+
+R2:
+Measures how much variance is explained by the model.
+
+--------------------------------------------------
+19. OVERFITTING AND UNDERFITTING
+--------------------------------------------------
+
+Overfitting:
+Model learns training data too well, including noise.
+
+Symptoms:
+High training accuracy
+Low validation/test accuracy
+
+Solutions:
+- More data
+- Regularization
+- Dropout
+- Data augmentation
+- Simpler model
+- Early stopping
+
+Underfitting:
+Model is too simple and fails to learn patterns.
+
+Solutions:
+- More complex model
+- Better features
+- Reduce regularization
+- Train longer
+
+--------------------------------------------------
+20. BIAS AND VARIANCE
+--------------------------------------------------
+
+High bias:
+Model is too simple.
+
+High variance:
+Model is too sensitive to training data.
+
+Goal:
+Find a good balance between bias and variance.
+
+--------------------------------------------------
+21. CROSS VALIDATION
+--------------------------------------------------
+
+K-Fold Cross Validation:
+
+1. Divide data into K parts.
+2. Train on K-1 parts.
+3. Validate on the remaining part.
+4. Repeat K times.
+5. Calculate average performance.
+
+Common:
+5-fold
+10-fold
+
+Useful for reliable model evaluation.
+
+--------------------------------------------------
+22. HYPERPARAMETER TUNING
+--------------------------------------------------
+
+Parameters learned by model:
+Weights, coefficients, etc.
+
+Hyperparameters selected by us:
+- Learning rate
+- Number of trees
+- Tree depth
+- K in KNN
+- Number of neurons
+- Batch size
+- Epochs
+
+GridSearchCV:
+Tests specified combinations.
+
+RandomizedSearchCV:
+Randomly tests combinations.
+
+RandomizedSearchCV is usually faster for large search spaces.
+
+--------------------------------------------------
+23. REGULARIZATION
+--------------------------------------------------
+
+Regularization reduces overfitting.
+
+L1 Regularization:
+Lasso
+
+L2 Regularization:
+Ridge
+
+L1 can make some coefficients exactly zero.
+
+L2 reduces large coefficients.
+
+Elastic Net:
+Combination of L1 and L2.
+
+--------------------------------------------------
+24. FEATURE ENGINEERING
+--------------------------------------------------
+
+Feature engineering means creating useful input features from raw data.
+
+Examples:
+- Extract day/month/year from date
+- Create age from date of birth
+- Total amount from quantity * price
+- Log transformation
+- Ratios
+- Aggregations
+
+Good features can improve model performance significantly.
+
+--------------------------------------------------
+25. PCA
+--------------------------------------------------
+
+Principal Component Analysis reduces dimensionality.
+
+Purpose:
+- Reduce number of features
+- Remove redundancy
+- Visualization
+- Faster training
+
+PCA creates new features called principal components.
+
+Scaling is generally required before PCA.
+
+--------------------------------------------------
+26. DEEP LEARNING
+--------------------------------------------------
+
+Deep Learning is a subfield of ML based mainly on neural networks with multiple layers.
+
+Basic neural network:
+
+Input Layer -> Hidden Layer(s) -> Output Layer
+
+A neuron performs:
+
+z = w*x + b
+
+Then activation:
+
+a = activation(z)
+
+--------------------------------------------------
+27. ARTIFICIAL NEURAL NETWORK (ANN)
+--------------------------------------------------
+
+ANN contains:
+- Input layer
+- Hidden layers
+- Output layer
+
+Important terms:
+- Weights
+- Bias
+- Activation function
+- Loss function
+- Optimizer
+- Epoch
+- Batch size
+- Learning rate
+
+--------------------------------------------------
+28. ACTIVATION FUNCTIONS
+--------------------------------------------------
+
+ReLU:
+
+ReLU(x) = max(0, x)
+
+Commonly used in hidden layers.
+
+Sigmoid:
+Output between 0 and 1.
+
+Useful for binary classification output.
+
+Tanh:
+Output between -1 and 1.
+
+Softmax:
+Converts logits into probabilities that sum to 1.
+
+Used for multi-class classification.
+
+Example:
+[2.0, 1.0, 0.5]
+-> [0.63, 0.23, 0.14] approximately
+
+--------------------------------------------------
+29. LOSS FUNCTIONS
+--------------------------------------------------
+
+Regression:
+- Mean Squared Error
+- Mean Absolute Error
+
+Binary classification:
+- Binary Cross Entropy
+
+Multi-class classification:
+- Categorical Cross Entropy
+- Sparse Categorical Cross Entropy
+
+The model tries to minimize the loss.
+
+--------------------------------------------------
+30. FORWARD PROPAGATION
+--------------------------------------------------
+
+Input enters the network.
+
+Each layer:
+1. Performs weighted sum
+2. Adds bias
+3. Applies activation
+
+The final layer produces prediction.
+
+--------------------------------------------------
+31. BACKPROPAGATION
+--------------------------------------------------
+
+Backpropagation calculates how much each weight contributed to the error.
+
+Steps:
+1. Forward propagation
+2. Calculate loss
+3. Calculate gradients
+4. Move gradients backward
+5. Update weights
+
+--------------------------------------------------
+32. GRADIENT DESCENT
+--------------------------------------------------
+
+Gradient descent updates weights to reduce loss.
+
+Basic idea:
+
+new_weight = old_weight - learning_rate * gradient
+
+Learning rate controls the size of the update.
+
+If learning rate is too high:
+Training may become unstable.
+
+If too low:
+Training becomes slow.
+
+--------------------------------------------------
+33. OPTIMIZERS
+--------------------------------------------------
+
+Common optimizers:
+- SGD
+- Momentum
+- RMSprop
+- Adam
+- AdamW
+
+Adam is widely used because it adapts learning rates for parameters.
+
+--------------------------------------------------
+34. EPOCH, BATCH, ITERATION
+--------------------------------------------------
+
+Epoch:
+One complete pass through the training dataset.
+
+Batch:
+A group of training samples processed together.
+
+Iteration:
+One weight update for one batch.
+
+Example:
+1000 samples, batch size 100
+= 10 iterations per epoch.
+
+--------------------------------------------------
+35. DROPOUT
+--------------------------------------------------
+
+Dropout randomly disables some neurons during training.
+
+Purpose:
+Reduce overfitting.
+
+Example:
+Dropout(0.5)
+means approximately 50% of selected neurons are dropped during each training step.
+
+--------------------------------------------------
+36. BATCH NORMALIZATION
+--------------------------------------------------
+
+Batch normalization normalizes intermediate activations.
+
+Benefits:
+- More stable training
+- Can speed training
+- Can help optimization
+
+--------------------------------------------------
+37. CNN
+--------------------------------------------------
+
+Convolutional Neural Network is mainly used for image and spatial data.
+
+Main components:
+- Convolution
+- Activation
+- Pooling
+- Flatten
+- Dense layer
+
+Convolution extracts features such as:
+- Edges
+- Textures
+- Shapes
+- Objects
+
+--------------------------------------------------
+38. CNN WORKFLOW
+--------------------------------------------------
+
+Image
+-> Convolution
+-> ReLU
+-> Pooling
+-> Convolution
+-> ReLU
+-> Pooling
+-> Flatten
+-> Dense
+-> Softmax
+
+--------------------------------------------------
+39. POOLING
+--------------------------------------------------
+
+Max Pooling:
+Selects maximum value in a region.
+
+Average Pooling:
+Calculates average value.
+
+Pooling reduces spatial dimensions.
+
+--------------------------------------------------
+40. DATA AUGMENTATION
+--------------------------------------------------
+
+Used especially for image datasets.
+
+Examples:
+- Rotation
+- Flipping
+- Zoom
+- Translation
+- Cropping
+
+Purpose:
+Create varied training examples and reduce overfitting.
+
+--------------------------------------------------
+41. TRANSFER LEARNING
+--------------------------------------------------
+
+Transfer learning uses a pretrained model as a starting point.
+
+Examples:
+- ResNet
+- VGG
+- EfficientNet
+- MobileNet
+
+General process:
+1. Load pretrained model
+2. Freeze some layers
+3. Add custom layers
+4. Train
+5. Optionally unfreeze layers
+6. Fine-tune
+
+--------------------------------------------------
+42. FINE-TUNING
+--------------------------------------------------
+
+Fine-tuning means taking a pretrained model and training some of its parameters on a new task/domain.
+
+Example:
+Pretrained image model
+-> Freeze most layers
+-> Train classification head
+-> Unfreeze selected layers
+-> Train with small learning rate
+
+Fine-tuning is not simply "increasing accuracy"; it means adapting a pretrained model to a specific task.
+
+--------------------------------------------------
+43. RNN
+--------------------------------------------------
+
+Recurrent Neural Network is designed for sequential data.
+
+Examples:
+- Text
+- Speech
+- Time series
+
+RNN maintains hidden state.
+
+At each time step:
+current input + previous hidden state
+-> new hidden state
+
+Problem:
+Vanishing gradients can make learning long-term dependencies difficult.
+
+--------------------------------------------------
+44. LSTM
+--------------------------------------------------
+
+Long Short-Term Memory is an improved RNN architecture.
+
+It uses gates:
+- Forget gate
+- Input gate
+- Output gate
+
+It maintains:
+- Cell state
+- Hidden state
+
+LSTM can learn longer dependencies than basic RNN.
+
+--------------------------------------------------
+45. GRU
+--------------------------------------------------
+
+Gated Recurrent Unit is another recurrent architecture.
+
+Main gates:
+- Update gate
+- Reset gate
+
+GRU is generally simpler than LSTM.
+
+--------------------------------------------------
+46. NLP
+--------------------------------------------------
+
+Natural Language Processing deals with human language.
+
+Typical NLP pipeline:
+
+Raw text
+-> Cleaning
+-> Tokenization
+-> Normalization
+-> Stopword handling
+-> Stemming/Lemmatization
+-> Numerical representation
+-> Model
+
+--------------------------------------------------
+47. TOKENIZATION
+--------------------------------------------------
+
+Tokenization converts text into smaller units.
+
+Example:
+"I love machine learning"
+
+Word tokens:
+["I", "love", "machine", "learning"]
+
+A tokenizer assigns IDs:
+
+I -> 1
+love -> 2
+machine -> 3
+learning -> 4
+
+--------------------------------------------------
+48. WORD EMBEDDINGS
+--------------------------------------------------
+
+Word embeddings represent words as dense numerical vectors.
+
+Example:
+
+king -> [0.21, 0.72, ...]
+queen -> [0.25, 0.69, ...]
+
+Similar words tend to have similar representations.
+
+Common embedding approaches:
+- Word2Vec
+- GloVe
+- FastText
+- Embedding layer
+
+--------------------------------------------------
+49. SEQUENCE PADDING
+--------------------------------------------------
+
+Neural networks often need sequences of the same length.
+
+Short sequences are padded.
+
+Example:
+
+[4, 7, 2]
+becomes
+[0, 4, 7, 2]
+
+This allows batches of equal-sized sequences.
+
+--------------------------------------------------
+50. NEXT WORD PREDICTION
+--------------------------------------------------
+
+Example:
+
+Input:
+"I love machine"
+
+Target:
+"learning"
+
+Typical process:
+1. Tokenize text
+2. Create sequences
+3. Pad sequences
+4. Create input X
+5. Create target y
+6. Train model
+7. Predict next token
+8. Convert token ID back to word
+
+Can be implemented using:
+- RNN
+- LSTM
+- GRU
+- Transformer
+
+--------------------------------------------------
+51. SENTIMENT ANALYSIS
+--------------------------------------------------
+
+Goal:
+Predict sentiment such as:
+- Positive
+- Negative
+- Neutral
+
+Pipeline:
+
+Text
+-> Tokenization
+-> Embedding
+-> LSTM/GRU/Transformer
+-> Dense
+-> Sigmoid/Softmax
+-> Sentiment
+
+--------------------------------------------------
+52. ATTENTION
+--------------------------------------------------
+
+Attention allows a model to focus on important parts of the input.
+
+Instead of treating all words equally, the model calculates how relevant each word is to another word.
+
+Important concepts:
+- Query (Q)
+- Key (K)
+- Value (V)
+
+Attention:
+
+Attention(Q,K,V)
+= softmax(QK^T / sqrt(d_k)) V
+
+--------------------------------------------------
+53. SELF-ATTENTION
+--------------------------------------------------
+
+In self-attention, Q, K and V are generated from the same input sequence.
+
+Example:
+"The animal didn't cross the road because it was tired."
+
+Self-attention helps the model understand what "it" refers to based on context.
+
+--------------------------------------------------
+54. MULTI-HEAD ATTENTION
+--------------------------------------------------
+
+Instead of using one attention operation, multiple attention heads are used.
+
+Different heads can learn different relationships.
+
+For example:
+- One head may learn grammatical relationships.
+- Another may learn positional/context relationships.
+- Another may learn semantic relationships.
+
+--------------------------------------------------
+55. TRANSFORMER
+--------------------------------------------------
+
+Transformer architecture is based mainly on attention rather than recurrence.
+
+Original Transformer contains:
+Encoder + Decoder
+
+Encoder:
+Understands input.
+
+Decoder:
+Generates output.
+
+Important components:
+- Token embeddings
+- Positional encoding
+- Multi-head attention
+- Feed-forward network
+- Residual connections
+- Layer normalization
+
+--------------------------------------------------
+56. POSITIONAL ENCODING
+--------------------------------------------------
+
+Attention itself does not naturally know word order.
+
+Positional encoding provides information about the position of tokens.
+
+Example:
+"I eat rice"
+and
+"Rice eat I"
+
+The words are the same, but order is different.
+
+Position information helps the model distinguish them.
+
+--------------------------------------------------
+57. FEED-FORWARD NETWORK
+--------------------------------------------------
+
+After attention, Transformer layers use a feed-forward neural network.
+
+Typical structure:
+
+Linear
+-> Activation
+-> Linear
+
+It processes each token representation independently after attention has mixed contextual information.
+
+--------------------------------------------------
+58. BERT
+--------------------------------------------------
+
+BERT stands for Bidirectional Encoder Representations from Transformers.
+
+BERT is an encoder-based Transformer model.
+
+It is useful for:
+- Text classification
+- Sentiment analysis
+- Named Entity Recognition
+- Question answering
+- Sentence similarity
+
+BERT is bidirectional in the sense that its representations use context from both left and right.
+
+--------------------------------------------------
+59. GPT
+--------------------------------------------------
+
+GPT models are decoder-based/autoregressive language models.
+
+They generate text by predicting the next token.
+
+Basic idea:
+
+Previous tokens
+-> Transformer
+-> probability distribution
+-> next token
+
+Then the generated token is added to the sequence and prediction continues.
+
+--------------------------------------------------
+60. LLM
+--------------------------------------------------
+
+LLM means Large Language Model.
+
+Examples of tasks:
+- Text generation
+- Question answering
+- Summarization
+- Translation
+- Coding
+- Reasoning
+
+An LLM is typically based on a large neural network trained on large amounts of text.
+
+Transformer architecture is the dominant architecture for modern LLMs.
+
+--------------------------------------------------
+61. PRETRAINING
+--------------------------------------------------
+
+Pretraining means training a model on a large general dataset before adapting it to a specific task.
+
+Example:
+
+Large text dataset
+-> Pretrained Transformer
+
+Then:
+
+Pretrained model
+-> Fine-tuning / instruction tuning
+-> Specific application
+
+--------------------------------------------------
+62. FINE-TUNING IN NLP
+--------------------------------------------------
+
+A pretrained language model can be adapted to a specific task.
+
+Example:
+
+Pretrained BERT
+-> Add classification layer
+-> Train on sentiment dataset
+-> Sentiment classifier
+
+--------------------------------------------------
+63. TRAINING VS INFERENCE
+--------------------------------------------------
+
+Training:
+Model learns parameters from data.
+
+Inference:
+Model uses learned parameters to make predictions.
+
+Training is usually computationally expensive.
+
+Inference is the process used when users interact with the deployed model.
+
+--------------------------------------------------
+64. ML VS DL
+--------------------------------------------------
+
+Machine Learning:
+- Often works well with structured/tabular data.
+- Usually requires more manual feature engineering.
+- Can work with smaller datasets.
+- Common models: Linear Regression, Random Forest, SVM, XGBoost.
+
+Deep Learning:
+- Neural networks with many layers.
+- Excellent for images, text, audio and complex data.
+- Usually benefits from larger datasets and more compute.
+- Common models: CNN, RNN, LSTM, Transformer.
+
+--------------------------------------------------
+65. IMPORTANT PROJECT TYPES
+--------------------------------------------------
+
+Beginner ML:
+1. House Price Prediction
+2. Student Score Prediction
+3. Customer Churn Prediction
+4. Spam Detection
+5. Disease Prediction
+
+Intermediate:
+1. Fraud Detection
+2. Recommendation System
+3. Customer Segmentation
+4. Sentiment Analysis
+5. Time Series Forecasting
+
+Deep Learning:
+1. Image Classification using CNN
+2. Face/Emotion Classification
+3. Handwritten Digit Recognition
+4. Sentiment Analysis using LSTM
+5. Next Word Prediction
+6. Text Classification using BERT
+7. Machine Translation using Transformer
+
+--------------------------------------------------
+66. MODEL SAVING AND DEPLOYMENT
+--------------------------------------------------
+
+ML models can be saved using:
+- joblib
+- pickle
+
+Deep learning models:
+- Keras model formats
+- SavedModel
+- PyTorch checkpoints
+
+Deployment options:
+- Flask
+- FastAPI
+- Django REST Framework
+- Streamlit
+- Gradio
+
+Typical production flow:
+
+User
+-> Frontend
+-> API
+-> Preprocessing
+-> Trained Model
+-> Prediction
+-> API Response
+-> Frontend
+
+--------------------------------------------------
+67. IMPORTANT MLOPS CONCEPTS
+--------------------------------------------------
+
+For production ML, learn:
+
+- Data versioning
+- Model versioning
+- Experiment tracking
+- Model deployment
+- API development
+- Monitoring
+- Logging
+- Model retraining
+- Docker
+- Cloud deployment
+- CI/CD
+
+Tools commonly used:
+- Git
+- GitHub
+- Docker
+- MLflow
+- FastAPI
+- Cloud platforms
+
+--------------------------------------------------
+68. IMPORTANT QUESTIONS TO KNOW
+--------------------------------------------------
+
+1. What is Machine Learning?
+2. Difference between AI, ML and DL?
+3. Supervised vs unsupervised learning?
+4. Classification vs regression?
+5. What is overfitting?
+6. What is underfitting?
+7. What is cross-validation?
+8. What is feature scaling?
+9. What is normalization?
+10. What is standardization?
+11. What is regularization?
+12. L1 vs L2?
+13. What is GridSearchCV?
+14. What is RandomizedSearchCV?
+15. What is gradient descent?
+16. What is backpropagation?
+17. Why do we use activation functions?
+18. Why ReLU?
+19. Why sigmoid?
+20. Why softmax?
+21. What is dropout?
+22. What is CNN?
+23. What is RNN?
+24. Why LSTM?
+25. LSTM vs GRU?
+26. What is tokenization?
+27. What is word embedding?
+28. What is attention?
+29. What is self-attention?
+30. What is multi-head attention?
+31. What is a Transformer?
+32. What is BERT?
+33. What is GPT?
+34. What is an LLM?
+35. What is pretraining?
+36. What is fine-tuning?
+37. Training vs inference?
+38. How do you deploy an ML model?
+39. How do you monitor a deployed model?
+40. How do you handle class imbalance?
+
+--------------------------------------------------
+69. WHAT TO MEMORIZE VS UNDERSTAND
+--------------------------------------------------
+
+Do NOT try to memorize every line of code.
+
+Understand these patterns:
+
+ML:
+Load data
+-> X/y
+-> train_test_split
+-> preprocessing
+-> model.fit()
+-> model.predict()
+-> evaluation
+
+Deep Learning:
+Prepare data
+-> build model
+-> compile
+-> fit
+-> evaluate
+-> predict
+
+NLP:
+Text
+-> tokenize
+-> sequence
+-> padding
+-> embedding
+-> model
+-> prediction
+
+Transformer:
+Tokenization
+-> pretrained tokenizer
+-> model
+-> training/inference
+-> decode prediction
+
+--------------------------------------------------
+70. RECOMMENDED LEARNING ORDER
+--------------------------------------------------
+
+Phase 1:
+Python
+NumPy
+Pandas
+Matplotlib
+Seaborn
+
+Phase 2:
+Statistics basics
+Probability basics
+
+Phase 3:
+ML fundamentals
+Regression
+Classification
+Clustering
+PCA
+
+Phase 4:
+Preprocessing
+Feature engineering
+Evaluation
+Cross-validation
+Hyperparameter tuning
+
+Phase 5:
+ANN
+Activation functions
+Loss functions
+Backpropagation
+Optimizers
+Regularization
+
+Phase 6:
+CNN
+
+Phase 7:
+RNN
+LSTM
+GRU
+
+Phase 8:
+NLP
+Tokenization
+Word embeddings
+Sequence models
+
+Phase 9:
+Attention
+Self-attention
+Multi-head attention
+Transformers
+
+Phase 10:
+BERT
+GPT concepts
+LLMs
+Fine-tuning
+
+Phase 11:
+Deployment
+FastAPI/Django
+Docker
+Cloud
+MLOps
+
+--------------------------------------------------
+71. FINAL END-TO-END AI PROJECT FLOW
+--------------------------------------------------
+
+Data Collection
+        |
+        v
+Data Cleaning
+        |
+        v
+EDA
+        |
+        v
+Feature Engineering
+        |
+        v
+Train/Test Split
+        |
+        v
+ML/DL Model
+        |
+        v
+Training
+        |
+        v
+Evaluation
+        |
+        v
+Hyperparameter Tuning
+        |
+        v
+Best Model
+        |
+        v
+Save Model
+        |
+        v
+Build API
+        |
+        v
+Frontend / Application
+        |
+        v
+Deployment
+        |
+        v
+Monitoring
+
+--------------------------------------------------
+72. MOST IMPORTANT CONCEPT
+--------------------------------------------------
+
+Do not learn ML and DL only by memorizing definitions.
+
+For every model, understand:
+
+1. What problem does it solve?
+2. What type of input does it use?
+3. How does it work?
+4. What assumptions does it make?
+5. What are its advantages?
+6. What are its disadvantages?
+7. Which metric should be used?
+8. When should you use it?
+9. How do you train it?
+10. How do you deploy it?
+
+A strong ML/DL developer understands the complete pipeline:
+
+DATA -> PREPROCESSING -> MODEL -> TRAINING -> EVALUATION -> TUNING -> DEPLOYMENT
+
+END OF ML + DL COMPLETE REVISION NOTES

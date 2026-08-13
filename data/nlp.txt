@@ -1,0 +1,17 @@
+Natural Language Processing allows computers to work with human language.
+
+Word embeddings represent words as numerical vectors.
+
+Word2Vec is a technique for learning word embeddings.
+
+An embedding represents semantic information in vector form.
+
+Attention allows a model to focus on important parts of an input sequence.
+
+Transformers use attention mechanisms and are the foundation of many modern language models.
+
+Large Language Models are trained on large amounts of text.
+
+RAG stands for Retrieval-Augmented Generation.
+
+RAG retrieves relevant external information and provides it to an LLM before generating an answer.

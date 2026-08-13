@@ -1,0 +1,19 @@
+Artificial Neural Networks are computational models inspired by biological neural networks.
+
+A neuron receives inputs, multiplies them by weights, adds a bias, and passes the result through an activation function.
+
+CNN stands for Convolutional Neural Network. CNNs are commonly used for image processing and computer vision.
+
+RNN stands for Recurrent Neural Network. RNNs are designed to process sequential data.
+
+LSTM stands for Long Short-Term Memory. LSTM is a type of recurrent neural network that can learn long-term dependencies.
+
+GRU stands for Gated Recurrent Unit. GRU is another recurrent neural network architecture and has fewer gates than LSTM.
+
+Bidirectional RNNs process sequence information in both forward and backward directions.
+
+Encoder-decoder architecture is commonly used for sequence-to-sequence tasks such as language translation.
+
+The encoder processes the input sequence and produces a representation that is passed to the decoder.
+
+The decoder generates the output sequence.
