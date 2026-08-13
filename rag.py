@@ -1,13 +1,14 @@
 import os
 from dotenv import load_dotenv
-load_dotenv()
 from langchain_community.document_loaders import TextLoader,DirectoryLoader
 from langchain_mistralai import MistralAIEmbeddings,ChatMistralAI
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_community.document_loaders import TextLoader
+load_dotenv()
 if not os.getenv("MISTRAL_API_KEY"):
     raise ValueError("MISTRAL_API_KEY not found")
 loader = DirectoryLoader(
